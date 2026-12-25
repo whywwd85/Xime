@@ -1,0 +1,360 @@
+# ============================================================================
+# 百度输入法「默认经典」键盘复刻（曦码 Xime）
+# ----------------------------------------------------------------------------
+# 本文件随 APK 打包在 assets/xime.custom.yaml，作为开箱默认键盘布局与主题。
+# 合并规则：只写要覆盖的键，未写的键自动回退内置 xime.yaml；不要写 patch:。
+# 用户仍可在设备 rime/ 目录放置自己的 xime.custom.yaml（或 App 内浏览器导入），
+# 用户文件优先于本内置默认文件。
+# 建议 Xime >= 3.7.0（按键级配色 background / text_color 从 3.7.0 起支持）。
+#
+# 覆盖内容：
+#   · 中文 26 键 qwerty      —— 排布、上滑提示、长按、底行 7 键及宽度
+#   · 英文 26 键 qwerty_en   —— 排布、上滑提示、长按、底行 7 键及宽度
+#   · 数字面板 number        —— 三列布局（运算符柱 / 数字区 / 功能列）
+#   · 亮色/暗色主题 baidu_classic / baidu_classic_dark
+# 不覆盖：顶部工具栏、候选栏内部样式、滑动输入、键盘高度等（Xime 配置层不可控）。
+# ============================================================================
+
+metadata:
+  app_name: Xime
+  app_version: ">=3.7.0"
+  platform: android
+  config_version: 1
+
+style:
+  # 跟随系统亮/暗模式：亮色用 baidu_classic，暗色用 baidu_classic_dark
+  color_scheme:
+    light: baidu_classic
+    dark: baidu_classic_dark
+  dark_mode: 2
+
+color_schemes:
+  # ── 亮色：截图实测取色（截图整体略压暗，已按中位色还原）──
+  baidu_classic:
+    name: "百度经典"
+    primary_color: 0x4562AE                 # 回车键蓝（截图实测 ~#4562AE）
+
+    keyboard_background:
+      type: solid
+      color: 0x9F9FA1                       # 键盘底色（键间缝隙）
+      color_dark: 0x1B1D21
+    keyboard_bg_color: 0x9F9FA1
+
+    key_bg_color: 0xB3B3B3                  # 字母/数字/运算符键
+    key_bg_color_dark: 0x2E3138
+
+    special_key_bg_color: 0x787C87          # 123 / 中英 / 符 / 退格 / 大写 / 功能键
+    special_key_bg_color_dark: 0x4A5263     # 暗色功能键：低彩度灰蓝，避免在深底上发光
+
+    candidate_bar_bg_color: 0xB3B3B3
+    candidate_bar_background:
+      type: solid
+      color: 0xB3B3B3
+      color_dark: 0x24262B
+
+    key_text_color: 0x202124
+    key_text_color_dark: 0xE8EAED
+
+    candidate_text_color: 0x202124
+    candidate_text_color_dark: 0xE8EAED
+
+    candidate_selected_bg_color: 0x334562AE        # 蓝色 20% 透明
+    candidate_selected_bg_color_dark: 0x406B8BE0
+    candidate_selected_text_color: 0x2F4C9A
+    candidate_selected_text_color_dark: 0x9BB8FF
+
+  # ── 暗色：与亮色同结构，由亮色按暗色约束推导 ──
+  # 暗底 L <= 0.32；功能键彩度 C <= 0.13；功能键与普通键保留明显明度差。
+  baidu_classic_dark:
+    name: "百度经典（暗色）"
+    primary_color: 0x4562AE
+
+    keyboard_background:
+      type: solid
+      color: 0x9F9FA1
+      color_dark: 0x1B1D21
+    keyboard_bg_color: 0x9F9FA1
+
+    key_bg_color: 0xB3B3B3
+    key_bg_color_dark: 0x2E3138
+
+    special_key_bg_color: 0x787C87
+    special_key_bg_color_dark: 0x4A5263
+
+    candidate_bar_bg_color: 0xB3B3B3
+    candidate_bar_background:
+      type: solid
+      color: 0xB3B3B3
+      color_dark: 0x24262B
+
+    key_text_color: 0x202124
+    key_text_color_dark: 0xE8EAED
+
+    candidate_text_color: 0x202124
+    candidate_text_color_dark: 0xE8EAED
+
+    candidate_selected_bg_color: 0x334562AE
+    candidate_selected_bg_color_dark: 0x406B8BE0
+    candidate_selected_text_color: 0x2F4C9A
+    candidate_selected_text_color_dark: 0x9BB8FF
+
+keyboard:
+  # 全局颜色兜底（主题里已显式给出，这里保持一致，防止回退到内置默认白色）
+  colors:
+    key_bg_color: 0xB3B3B3
+    key_bg_color_dark: 0x2E3138
+    key_text_color: 0x202124
+    key_text_color_dark: 0xE8EAED
+    candidate_text_color: 0x202124
+    candidate_text_color_dark: 0xE8EAED
+
+  # ── 键面圆角与间距（按 732px 截图实测比例估算）──
+  key:
+    corner_radius: 4                    # 百度经典是小圆角，Xime 默认 8 偏圆
+    spacing_x: 2.6                      # 实际横缝 = 2 * spacing_x ≈ 5.2dp
+    spacing_y: 5.5                      # 全键盘竖缝 = 2 * spacing_y = 11dp
+    number: { spacing_x: 2.6, spacing_y: 2.5 }   # 数字面板行间缝更小
+    symbol: { spacing_x: 2.6, spacing_y: 4 }
+
+  shadow:
+    enabled: true
+    elevation: 0.5
+    shape_radius: 4
+
+  # ==========================================================================
+  # 中文 26 键（qwerty）
+  # 底行 7 键，权重合计 10：123 1.5 / 中英 1.2 / ，1.0 / 空格 2.6 / 。1.0 / 符 1.2 / 回车 1.5
+  # ==========================================================================
+  qwerty:
+    button_layout: standard
+    layout:
+      columns: 10
+      row_align: uniform
+      rows:
+        - [q, w, e, r, t, y, u, i, o, p]
+        - [a, s, d, f, g, h, j, k, l]
+        - [shift, z, x, c, v, b, n, m, delete]
+        - [mode_change, earth, comma, space, period, fu, enter]
+    keys:
+      # ── 第一行：上滑数字；长按小写/大写（整键覆盖基座，基座的五笔下滑提示自然消失）──
+      q: { tap: "q", swipe_up: "1", long_press: { display: "bubble", values: ["q", "Q"] } }
+      w: { tap: "w", swipe_up: "2", long_press: { display: "bubble", values: ["w", "W"] } }
+      e: { tap: "e", swipe_up: "3", long_press: { display: "bubble", values: ["e", "E"] } }
+      r: { tap: "r", swipe_up: "4", long_press: { display: "bubble", values: ["r", "R"] } }
+      t: { tap: "t", swipe_up: "5", long_press: { display: "bubble", values: ["t", "T"] } }
+      y: { tap: "y", swipe_up: "6", long_press: { display: "bubble", values: ["y", "Y"] } }
+      u: { tap: "u", swipe_up: "7", long_press: { display: "bubble", values: ["u", "U"] } }
+      i: { tap: "i", swipe_up: "8", long_press: { display: "bubble", values: ["i", "I"] } }
+      o: { tap: "o", swipe_up: "9", long_press: { display: "bubble", values: ["o", "O"] } }
+      p: { tap: "p", swipe_up: "0", long_press: { display: "bubble", values: ["p", "P"] } }
+
+      # ── 第二行：上滑 ~ @ # $ % & * ( ) ──
+      # "@" 开头的字符串会被 Xime 当成图标名，所以 @ 必须写成 { label, value } 对象
+      a: { tap: "a", swipe_up: "~", long_press: { display: "bubble", values: ["a", "A"] } }
+      s: { tap: "s", swipe_up: { label: "@", value: "@" }, long_press: { display: "bubble", values: ["s", "S"] } }
+      d: { tap: "d", swipe_up: "#", long_press: { display: "bubble", values: ["d", "D"] } }
+      f: { tap: "f", swipe_up: "$", long_press: { display: "bubble", values: ["f", "F"] } }
+      g: { tap: "g", swipe_up: "%", long_press: { display: "bubble", values: ["g", "G"] } }
+      h: { tap: "h", swipe_up: "&", long_press: { display: "bubble", values: ["h", "H"] } }
+      j: { tap: "j", swipe_up: "*", long_press: { display: "bubble", values: ["j", "J"] } }
+      k: { tap: "k", swipe_up: "(", long_press: { display: "bubble", values: ["k", "K"] } }
+      l: { tap: "l", swipe_up: ")", long_press: { display: "bubble", values: ["l", "L"] } }
+
+      # ── 第三行：上滑 ' / - _ : ; 、（M 是顿号，不是英文键盘的 ?）──
+      z: { tap: "z", swipe_up: "'", long_press: { display: "bubble", values: ["z", "Z"] } }
+      x: { tap: "x", swipe_up: "/", long_press: { display: "bubble", values: ["x", "X"] } }
+      c: { tap: "c", swipe_up: "-", long_press: { display: "bubble", values: ["c", "C"] } }
+      v: { tap: "v", swipe_up: "_", long_press: { display: "bubble", values: ["v", "V"] } }
+      b: { tap: "b", swipe_up: ":", long_press: { display: "bubble", values: ["b", "B"] } }
+      n: { tap: "n", swipe_up: ";", long_press: { display: "bubble", values: ["n", "N"] } }
+      m: { tap: "m", swipe_up: "、", long_press: { display: "bubble", values: ["m", "M"] } }
+
+      # shift / delete 不写：沿用内置的 1.4 宽度与完整手势（大写状态机、长按连删、上滑清空等）
+
+      # ── 第四行（底行）──
+      # 123：点按直接进数字面板；长按弹「数字 / 常用符号」
+      mode_change:
+        width: 1.5
+        tap: { label: "123", action: command, value: mode_change_number, bubble: false }
+        long_press:
+          display: bubble
+          values:
+            - { label: "数字", action: command, value: mode_change_number }
+            - { label: "常用符号", action: command, value: mode_change_common_symbol }
+
+      # 中/英：文本标签版（内置地球图标被替换）；底色用功能键深色
+      earth:
+        width: 1.2
+        background: special
+        tap: { label: "中/英", action: toggle_ascii, bubble: false }
+        long_press:
+          display: bubble
+          values:
+            - { label: "选择输入法", action: command, value: show_ime_picker }
+
+      # 逗号：主 ，（上屏走中文标点转换），上滑 !
+      comma:
+        width: 1.0
+        tap: { label: "，", value: "," }
+        swipe_up: { label: "!", value: "!" }
+
+      # 空格：点按空格，长按语音（与内置一致）
+      space:
+        width: 2.6
+        tap: { action: space }
+        long_press: { label: "语音", action: voice, bubble: false }
+
+      # 句号：内置只有 comma 一个标点功能键，第二个标点键用自定义键 period
+      # 基座没有 period，整键新写；主 。（值 "." 走中文标点转换），上滑 ?
+      period:
+        width: 1.0
+        tap: { label: "。", value: "." }
+        swipe_up: { label: "?", value: "?" }
+
+      # 符：自定义键 + 功能键底色，点按打开内置全量符号页（Symbol 面板）
+      # 不用内置 symbol 图标键：PanelActionCell 固定画图标不认文字标签；这里自定义键保留「符」字
+      fu:
+        width: 1.2
+        background: special
+        tap: { label: "符", action: command, value: symbol, bubble: false }
+
+      # 回车：强调色蓝底 + 回车箭头；宽度 1.5
+      enter:
+        width: 1.5
+        background: accent
+        tap: { action: enter, label: "↵" }
+
+  # ==========================================================================
+  # 英文 26 键（qwerty_en）
+  # 与中文同骨架；第二行上滑 ! @ # $ % & * ( )；底行第 3 键为 abc 深色键
+  # ==========================================================================
+  qwerty_en:
+    button_layout: standard
+    layout:
+      columns: 10
+      row_align: uniform
+      rows:
+        - [q, w, e, r, t, y, u, i, o, p]
+        - [a, s, d, f, g, h, j, k, l]
+        - [shift, z, x, c, v, b, n, m, delete]
+        - [mode_change, earth, abc, space, period, fu, enter]
+    keys:
+      # ── 第一行：上滑 1-0；长按小写/大写 ──
+      q: { tap: "q", swipe_up: "1", long_press: { display: "bubble", values: ["q", "Q"] } }
+      w: { tap: "w", swipe_up: "2", long_press: { display: "bubble", values: ["w", "W"] } }
+      e: { tap: "e", swipe_up: "3", long_press: { display: "bubble", values: ["e", "E"] } }
+      r: { tap: "r", swipe_up: "4", long_press: { display: "bubble", values: ["r", "R"] } }
+      t: { tap: "t", swipe_up: "5", long_press: { display: "bubble", values: ["t", "T"] } }
+      y: { tap: "y", swipe_up: "6", long_press: { display: "bubble", values: ["y", "Y"] } }
+      u: { tap: "u", swipe_up: "7", long_press: { display: "bubble", values: ["u", "U"] } }
+      i: { tap: "i", swipe_up: "8", long_press: { display: "bubble", values: ["i", "I"] } }
+      o: { tap: "o", swipe_up: "9", long_press: { display: "bubble", values: ["o", "O"] } }
+      p: { tap: "p", swipe_up: "0", long_press: { display: "bubble", values: ["p", "P"] } }
+
+      # ── 第二行：上滑 ! @ # $ % & * ( ) ──
+      a: { tap: "a", swipe_up: "!", long_press: { display: "bubble", values: ["a", "A"] } }
+      s: { tap: "s", swipe_up: { label: "@", value: "@" }, long_press: { display: "bubble", values: ["s", "S"] } }
+      d: { tap: "d", swipe_up: "#", long_press: { display: "bubble", values: ["d", "D"] } }
+      f: { tap: "f", swipe_up: "$", long_press: { display: "bubble", values: ["f", "F"] } }
+      g: { tap: "g", swipe_up: "%", long_press: { display: "bubble", values: ["g", "G"] } }
+      h: { tap: "h", swipe_up: "&", long_press: { display: "bubble", values: ["h", "H"] } }
+      j: { tap: "j", swipe_up: "*", long_press: { display: "bubble", values: ["j", "J"] } }
+      k: { tap: "k", swipe_up: "(", long_press: { display: "bubble", values: ["k", "K"] } }
+      l: { tap: "l", swipe_up: ")", long_press: { display: "bubble", values: ["l", "L"] } }
+
+      # ── 第三行：上滑 ' / - _ : ; ? ──
+      z: { tap: "z", swipe_up: "'", long_press: { display: "bubble", values: ["z", "Z"] } }
+      x: { tap: "x", swipe_up: "/", long_press: { display: "bubble", values: ["x", "X"] } }
+      c: { tap: "c", swipe_up: "-", long_press: { display: "bubble", values: ["c", "C"] } }
+      v: { tap: "v", swipe_up: "_", long_press: { display: "bubble", values: ["v", "V"] } }
+      b: { tap: "b", swipe_up: ":", long_press: { display: "bubble", values: ["b", "B"] } }
+      n: { tap: "n", swipe_up: ";", long_press: { display: "bubble", values: ["n", "N"] } }
+      m: { tap: "m", swipe_up: "?", long_press: { display: "bubble", values: ["m", "M"] } }
+
+      # shift / delete 不写：沿用内置 1.4 宽度与完整手势
+
+      # ── 第四行（底行）──
+      mode_change:
+        width: 1.5
+        tap: { label: "123", action: command, value: mode_change_number, bubble: false }
+        long_press:
+          display: bubble
+          values:
+            - { label: "数字", action: command, value: mode_change_number }
+            - { label: "常用符号", action: command, value: mode_change_common_symbol }
+
+      # 英/中（英文态下的中英切换键，仍是同一个 toggle_ascii）
+      earth:
+        width: 1.2
+        background: special
+        tap: { label: "英/中", action: toggle_ascii, bubble: false }
+        long_press:
+          display: bubble
+          values:
+            - { label: "选择输入法", action: command, value: show_ime_picker }
+
+      # abc：百度英文键盘的分词键。Xime 没有「英文分词」动作，这里保留外观占位（action: none）。
+      # 如需赋予功能，可把 action 改为 cursor_right / space 等，或改为 command: mode_change_common_symbol。
+      abc:
+        width: 1.0
+        background: special
+        tap: { label: "abc", action: none, bubble: false }
+
+      space:
+        width: 2.6
+        tap: { action: space }
+        long_press: { label: "语音", action: voice, bubble: false }
+
+      # 句号/逗号合并键：主 .，上滑 ,（键面下 .、上 ,）
+      period:
+        width: 1.0
+        tap: { label: ".", value: "." }
+        swipe_up: { label: ",", value: "," }
+
+      # 符：同中文键盘，打开内置全量符号页
+      fu:
+        width: 1.2
+        background: special
+        tap: { label: "符", action: command, value: symbol, bubble: false }
+
+      enter:
+        width: 1.5
+        background: accent
+        tap: { action: enter, label: "↵" }
+
+  # ==========================================================================
+  # 数字面板（number）—— 三列固定比例 0.8 : 3.4 : 0.8（Xime 内置，不受 key.width 影响）
+  # 左列：运算符柱 + 返回；中列：1-9 + 底行 [语音空格, 0, 符号]；右列：退格 / @ / . / 回车
+  # ==========================================================================
+  number:
+    type: columns
+    layout:
+      left:
+        # 运算符柱：四键竖排、柱内无缝、首尾圆角。
+        # 注意：Xime 计算器只识别 * 和 /（CalculatorKeyRouter），且键柱直接显示 id、不可单独改 label；
+        # 这里用 * / 保证计算器可用。若更看重截图里的 × ÷ 字形，可改成 ["+", "-", "×", "÷"]，
+        # 但此时乘除键不会进入计算器运算，只会把该字符直接上屏。
+        - ["+", "-", "*", "/"]
+        - back
+      rows:
+        - ["1", "2", "3"]
+        - ["4", "5", "6"]
+        - ["7", "8", "9"]
+        - [space_bar, "0", open_symbols]
+      right: [delete, "@", ".", enter]
+    keys:
+      # 返回：配 label 后 PanelBackCell 显示文字「返回」而不是返回图标
+      back: { tap: { label: "返回" } }
+      # 符号：数字面板的 open_symbols 点击发 "symbol" 打开全量符号页；配 label 显示「符号」
+      open_symbols: { tap: { label: "符号" } }
+      # 空格位：数字面板点击只发 "space"（无长按语音），用「语音」文字近似截图中的麦克风+空格图标
+      space_bar: { tap: { label: "语音" } }
+      # 面板值键默认是浅色键；截图里 @ 和 . 是深色功能键
+      "@": { background: special }
+      ".": { background: special }
+      # 回车：保持功能键灰色（不设 background: accent），用回车箭头替代默认「确定」
+      enter: { tap: { action: send_rime, value: enter, label: "↵" } }
+
+  # 常用符号面板（common_symbols）与内置全量符号页（Symbol）均沿用内置排布与行为：
+  # 底行「符」键打开全量符号页；常用符号面板可通过 123 键长按「常用符号」进入。
+  # 两者配色、功能键/值键底色会自动跟随上面的主题；不在此重复定义。
